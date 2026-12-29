@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span>
+  <a href="../exams/archive/2024-01-10/quiz-2.pdf">Kaynak PDF · quiz-2</a>
+  <h1>Dizi indisleri ve dolap bulmacası</h1>
+  <p class="lead">Öğrenciler geçtikten sonra hangi dolapların açık kalacağını hem kodla hem bölenleri sayarak bul.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="diziler-1" data-min="3">
+  <h2>Numarayı indise çevir</h2>
+  <p>Dört kapalı dolabı <code>boolean[] open = new boolean[4];</code> ile temsil et. Üçüncü dolabı açmak için hangi hücreye yazarsın?</p>
+  <div class="box box--intuition">İndis (index) sıfırdan başlar. $k$ numaralı dolap <code>open[k-1]</code> hücresidir. Yeni boolean dizisinin tüm değerleri false olur.</div>
+</section>
+<section class="lsec" id="diziler-2" data-min="3">
+  <h2>Her öğrencinin yolunu çiz</h2>
+  <p>İkinci öğrenci 2 ve 4 numaralı dolaplara uğrar. Öğrencinin numarasını hem başlangıç hem adım olarak kullan.</p>
+  <div class="box box--rule"><code>for (int d=k; d&lt;=open.length; d+=k) open[d-1] = !open[d-1];</code> ifadesi her uğrayışta durumu tersine çevirir.</div>
+  <div class="quiz" id="diziler-test-1">
+    <p class="quiz__q">12 dolapta 3. öğrenci kaç dolaba uğrar?</p>
+    <button class="quiz__opt" data-correct>4<span class="why">3, 6, 9 ve 12.</span></button>
+    <button class="quiz__opt">3<span class="why">Son dolap da 3’ün katıdır.</span></button>
+  </div>
+</section>
+<section class="lsec" id="diziler-3" data-min="3">
+  <h2>Sonucu bölenlerle doğrula</h2>
+  <p>4 numaralı dolaba 1, 2 ve 4 uğrar. 6 numaralı dolaba 1, 2, 3 ve 6 uğrar. Hangisi açık kalır?</p>
+  <div class="box box--example">Bölenler $d$ ve $n/d$ olarak eşleşir. Tam karelerde karekök kendiyle eşleştiği için farklı bölen sayısı tektir. İlk 10 dolapta 1, 4, 9 açık kalır.</div>
+</section>
+<section class="lsec" id="diziler-4" data-min="3">
+  <h2>Sonuç dizisini oluştur</h2>
+  <p>Önce açık dolapları say, o uzunlukta bir int dizisi ayır. İkinci geçişte yalnız açık hücreler için <code>result[pos++] = i+1;</code> yaz.</p>
+  <div class="box box--trap">Girdi indisi ile çıktı konumu farklı ilerler. 9 numaralı dolabın cevaptaki indisi 2’dir. Boş girdide sonuç da boş kalır.</div>
+  <div class="quiz" id="diziler-test-2">
+    <p class="quiz__q">16 dolapta son açık dolabın numarası nedir?</p>
+    <button class="quiz__opt">15<span class="why">15 son hücrenin indisidir.</span></button>
+    <button class="quiz__opt" data-correct>16<span class="why">16 tam karedir.</span></button>
+  </div>
+  <div data-exam-ref="sinav-2024-01-10-q2"></div>
+</section>
+</article>

@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <a href="../exams/archive/2023-11-20/quiz-1.pdf">Kaynak PDF · quiz-1</a>
+  <h1>Koşullar ve metin sınırları</h1>
+  <p class="lead">Bir plakanın il kodunu ve harflerini denetlerken hangi girdileri erkenden elemelisin?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="metin-1" data-min="3">
+  <h2>Önce uzunluğu denetle</h2>
+  <p>07AB123 ile 7AB123 arasındaki fark yalnızca bir sıfır. Plakayı sayı olarak okursan bu farkı kaybedersin. Metin (String) olarak sakla.</p>
+  <div class="box box--intuition">Üç geçerli kalıbın da uzunluğu 7. <code>if (s.length() != 7) return false;</code> kısa girdilerde geçersiz erişimi önler.</div>
+</section>
+<section class="lsec" id="metin-2" data-min="3">
+  <h2>İl kodunu ayır</h2>
+  <p>İlk iki konumda ASCII rakamı ara. Sonra <code>Integer.parseInt(s.substring(0, 2))</code> ile kodu oku.</p>
+  <div class="box box--rule">Alt metin (substring) başlangıcı içerir, bitişi dışarıda bırakır. İl koşulu $1 \le p \le 81$ için <code>p &gt;= 1 &amp;&amp; p &lt;= 81</code> yaz.</div>
+  <div class="quiz" id="metin-test-1">
+    <p class="quiz__q">“07AB123”.substring(2, 4) ne verir?</p>
+    <button class="quiz__opt">AB1<span class="why">4. indis alınmaz.</span></button>
+    <button class="quiz__opt" data-correct>AB<span class="why">2 ve 3 alınır.</span></button>
+  </div>
+</section>
+<section class="lsec" id="metin-3" data-min="3">
+  <h2>Harflerden rakamlara geç</h2>
+  <p>2. indisten başlayarak A–Z aralığında, Q, W ve X dışında kalan harfleri say. İlk rakamdan itibaren yalnızca rakam kabul et.</p>
+  <div class="box box--example">07AB123 için iki harf ve üç rakam var. 07A1B23 aynı sayıda harf barındırır ama rakamdan sonra B geldiği için elenir.</div>
+</section>
+<section class="lsec" id="metin-4" data-min="3">
+  <h2>Sondan sayarken sıfırı unutma</h2>
+  <p>Ad karşılaştırma sorusunda “Ece” için son indis 2, sondan ikinci indis 1 olur. Uzunluk en az iki ise <code>s.charAt(s.length()-2)</code> güvenlidir.</p>
+  <div class="box box--trap">Metin içeriğini <code>a.equals(b)</code> ile karşılaştır. <code>==</code> iki değişkenin aynı nesneyi gösterip göstermediğini sınar.</div>
+  <div class="quiz" id="metin-test-2">
+    <p class="quiz__q">Quiz 1 kurallarında 07Q1234 geçerli mi?</p>
+    <button class="quiz__opt" data-correct>Hayır<span class="why">Q yasaklı harflerden biridir.</span></button>
+    <button class="quiz__opt">Evet<span class="why">Doğru uzunluk tek başına yeterli olmaz.</span></button>
+  </div>
+  <div data-exam-ref="sinav-2023-11-20-q4"></div>
+</section>
+</article>

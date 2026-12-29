@@ -1,0 +1,64 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <a href="../assignments/2023-fall/labs/05/lab-05.pdf">Kaynak PDF · lab-05</a>
+  <h1>Döngüde durma ve sayma</h1>
+  <p class="lead">Sıfırla biten veri akışıyla 1’de duran Collatz dizisinde sayacın neyi ölçtüğünü izle.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="donguler-1" data-min="3">
+  <h2>Sıfırın rolünü belirle</h2>
+  <p>Lab 5’te 4, −2, 0 girdilerinin ortalamasını tahmin et. Son sıfır, veri girişini bitiren işaret değeridir (sentinel).</p>
+  <div class="box box--intuition">Toplam 2, adet 2 ve ortalama 1 olur. Sıfırı görünce toplamı ve sayacı güncellemeden çık.</div>
+</section>
+<section class="lsec" id="donguler-2" data-min="3">
+  <h2>Her turda bir ilerleme yap</h2>
+  <p><code>while ((x = input.nextInt()) != 0) { sum += x; count++; }</code> her sınamada yeni sayı okur. Sonunda <code>count &gt; 0</code> ise <code>(double)sum/count</code> hesapla.</p>
+  <div class="box box--rule">Döngü değişmezi (loop invariant) her tur başında geçerli olan önermedir. Burada sayaç yalnızca işlenen sıfır dışı girdileri sayar.</div>
+  <div class="quiz" id="donguler-test-1">
+    <p class="quiz__q">5, −5, 0 akışında sıfır bitiş işaretiyse kaç veri işlenir?</p>
+    <button class="quiz__opt" data-correct>2<span class="why">İki sıfır dışı sayı okundu.</span></button>
+    <button class="quiz__opt">0<span class="why">Toplam sıfır olsa da sayaç ikidir.</span></button>
+  </div>
+</section>
+<section class="lsec" id="donguler-3" data-min="3">
+  <h2>Collatz adımlarını izle</h2>
+  <p>6 ile başla. Çift sayıda $n/2$, tek sayıda $3n+1$ kullan. İlk kez 1 gördüğünde dur. Aşağıdaki dizide 16 hangi adımda oluşur?</p>
+  <div class="box box--example">Her dönüşüm bir adım. Başlangıç değerini yazdırdığında henüz adım atmadın.</div>
+  <div id="iz-donguler"></div>
+</section>
+<section class="lsec" id="donguler-4" data-min="3">
+  <h2>Sınır girdilerini dene</h2>
+  <p>Collatz için 0 ve negatifleri döngüden önce reddet. 1 girilirse dizi tek elemanlıdır ve dönüşüm sayısı sıfırdır.</p>
+  <div class="box box--trap">Koşulu sonda sınayan <code>do … while</code> gövdeyi en az bir kez çalıştırır. 1 girdisinde bu fazladan bir dönüşüm üretir.</div>
+  <div class="quiz" id="donguler-test-2">
+    <p class="quiz__q">Collatz dizisinde 4’ten 1’e kaç dönüşüm gerekir?</p>
+    <button class="quiz__opt">3<span class="why">Üç sayı var ama yalnız iki geçiş var.</span></button>
+    <button class="quiz__opt" data-correct>2<span class="why">4 → 2 → 1 iki geçiştir.</span></button>
+  </div>
+  <div data-exam-ref="sinav-2025-11-07-q1"></div>
+</section>
+</article>
+<script>
+(() => {
+  const el = document.getElementById("iz-donguler");
+  el.closest("article").addEventListener("lab:ready", () => {
+    const frames = [];
+    let n = 6;
+    const seq = [n];
+    frames.push({ value: "6", caption: "Başlangıç · 0 adım" });
+    while (n !== 1) {
+      const rule = n % 2 === 0 ? "Çift, ikiye böl" : "Tek, üçle çarp ve bir ekle";
+      n = n % 2 === 0 ? n / 2 : 3*n + 1;
+      seq.push(n);
+      frames.push({ value: seq.join(" → "), caption: rule + " · Adım " + (seq.length - 1) });
+    }
+    Lab.stepper(el, {
+      frames,
+      render(frame, index, stage) {
+        stage.style.color = "var(--fg-brand)";
+        stage.textContent = frame.value;
+      }
+    });
+  }, { once: true });
+})();
+</script>

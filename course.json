@@ -1,0 +1,237 @@
+{
+  "version": 2,
+  "code": "CSE 101L",
+  "slug": "cse-101l",
+  "repo": "CSE-101L-Computer-Programming-I-Laboratory",
+  "title": "Computer Programming I Laboratory",
+  "program": "cse",
+  "year": 1,
+  "lead": "Java laboratuvarında ölçüm hesaplarından matris dönüşlerine ilerle. Kodun ara değerlerini izle ve arşivdeki sınav sorularıyla kendini dene.",
+  "start": {
+    "title": "İlk dersten başla",
+    "page": "?konu=hesaplama"
+  },
+  "questions": "exams/questions.json",
+  "parts": [
+    {
+      "id": "vize",
+      "title": "Vize · Temel Java ve metotlar",
+      "exam": "vize",
+      "items": [
+        {
+          "kind": "lesson",
+          "slug": "hesaplama",
+          "title": "Java’da ölçüm ve hesaplama",
+          "file": "lessons/hesaplama.html",
+          "desc": "İki noktanın uzaklığını hesaplarken hangi adımda kesir kaybedebilirsin?",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "slug": "metin",
+          "title": "Koşullar ve metin sınırları",
+          "file": "lessons/metin.html",
+          "desc": "Bir plakanın il kodunu ve harflerini denetlerken hangi girdileri erkenden elemelisin?",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "slug": "donguler",
+          "title": "Döngüde durma ve sayma",
+          "file": "lessons/donguler.html",
+          "desc": "Sıfırla biten veri akışıyla 1’de duran Collatz dizisinde sayacın neyi ölçtüğünü izle.",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "slug": "metotlar",
+          "title": "Metot imzası ve dönüş değeri",
+          "file": "lessons/metotlar.html",
+          "desc": "Lab 7’deki rastgele sayı üreticisini başka bir hesapta kullanılabilir hâle getir.",
+          "min": 12
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "title": "Final · Diziler, dosyalar ve özyineleme",
+      "exam": "final",
+      "items": [
+        {
+          "kind": "lesson",
+          "slug": "diziler",
+          "title": "Dizi indisleri ve dolap bulmacası",
+          "file": "lessons/diziler.html",
+          "desc": "Öğrenciler geçtikten sonra hangi dolapların açık kalacağını hem kodla hem bölenleri sayarak bul.",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "slug": "matris",
+          "title": "Matrislerde komşuluk ve dönüş",
+          "file": "lessons/matris.html",
+          "desc": "Bir hücrenin sol üst komşusunu bul, sonra aynı hücrenin döndürülmüş matristeki yerini hesapla.",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "slug": "dosya",
+          "title": "Dosyadan hareketli ortalama",
+          "file": "lessons/dosya.html",
+          "desc": "Quiz 2 veri dosyasındaki on sayıdan beşli pencerelerle neden altı sonuç çıktığını izle.",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "slug": "ozyineleme",
+          "title": "Özyineleme ve çağrıların dönüşü",
+          "file": "lessons/ozyineleme.html",
+          "desc": "Faktöriyelde bekleyen çarpımları izle, sonra aynı durma fikrini metinlere ve alt kümelere uygula.",
+          "min": 12
+        }
+      ]
+    },
+    {
+      "id": "pratik",
+      "title": "Tekrar",
+      "items": [
+        {
+          "kind": "questions",
+          "title": "Sınavlar ve alıştırmalar"
+        }
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "title": "2023 Güz · Exercise 01",
+      "file": "assignments/2023-fall/exercises/01/exercise-01.pdf"
+    },
+    {
+      "title": "2023 Güz · Exercise 02",
+      "file": "assignments/2023-fall/exercises/02/exercise-02.pdf"
+    },
+    {
+      "title": "2023 Güz · Exercise 03",
+      "file": "assignments/2023-fall/exercises/03/exercise-03.pdf"
+    },
+    {
+      "title": "2023 Güz · Exercise 04",
+      "file": "assignments/2023-fall/exercises/04/exercise-04.pdf"
+    },
+    {
+      "title": "2023 Güz · Exercise 05",
+      "file": "assignments/2023-fall/exercises/05/exercise-05.pdf"
+    },
+    {
+      "title": "2023 Güz · Lab 01",
+      "file": "assignments/2023-fall/labs/01/lab-01.pdf"
+    },
+    {
+      "title": "2023 Güz · Lab 02",
+      "file": "assignments/2023-fall/labs/02/lab-02.pdf"
+    },
+    {
+      "title": "2023 Güz · Lab 03",
+      "file": "assignments/2023-fall/labs/03/lab-03.pdf"
+    },
+    {
+      "title": "2023 Güz · Lab 04",
+      "file": "assignments/2023-fall/labs/04/lab-04.pdf"
+    },
+    {
+      "title": "2023 Güz · Lab 05",
+      "file": "assignments/2023-fall/labs/05/lab-05.pdf"
+    },
+    {
+      "title": "2023 Güz · Lab 06",
+      "file": "assignments/2023-fall/labs/06/lab-06.pdf"
+    },
+    {
+      "title": "2023 Güz · Lab 07",
+      "file": "assignments/2023-fall/labs/07/lab-07.pdf"
+    },
+    {
+      "title": "2024 Güz · Lab 01",
+      "file": "assignments/2024-fall/labs/lab-01.pdf"
+    },
+    {
+      "title": "2024 Güz · Lab 02",
+      "file": "assignments/2024-fall/labs/lab-02.pdf"
+    },
+    {
+      "title": "2024 Güz · Lab 08",
+      "file": "assignments/2024-fall/labs/lab-08.pdf"
+    },
+    {
+      "title": "2024 Güz · Make Up",
+      "file": "assignments/2024-fall/make-up.pdf"
+    },
+    {
+      "title": "2025 Güz · Cse101T Assignment 01",
+      "file": "assignments/2025-fall/exercises/01/cse101t-assignment-01.pdf"
+    },
+    {
+      "title": "2025 Güz · Cse101T Assignment 02",
+      "file": "assignments/2025-fall/exercises/02/cse101t-assignment-02.pdf"
+    },
+    {
+      "title": "2025 Güz · Cse101T Assignment 03",
+      "file": "assignments/2025-fall/exercises/03/cse101t-assignment-03.pdf"
+    },
+    {
+      "title": "Calisma Sorusu",
+      "file": "assignments/calisma-sorusu.pdf"
+    },
+    {
+      "title": "2025 Güz · Lab 01 · İlk görsel",
+      "file": "assignments/2025-fall/labs/01/lab1.png"
+    },
+    {
+      "title": "2025 Güz · Lab 02 · İlk görsel",
+      "file": "assignments/2025-fall/labs/02/lab2-1.png"
+    },
+    {
+      "title": "2025 Güz · Lab 03 · İlk görsel",
+      "file": "assignments/2025-fall/labs/03/lab3-1.png"
+    },
+    {
+      "title": "2025 Güz · Lab 04 · İlk görsel",
+      "file": "assignments/2025-fall/labs/04/lab4-1.png"
+    },
+    {
+      "title": "2025 Güz · Lab 05 · İlk görsel",
+      "file": "assignments/2025-fall/labs/05/lab5-1.png"
+    },
+    {
+      "title": "2025 Güz · Lab 06 · İlk görsel",
+      "file": "assignments/2025-fall/labs/06/lab6-1.png"
+    },
+    {
+      "title": "2025 Güz · Lab 07 · İlk görsel",
+      "file": "assignments/2025-fall/labs/07/lab7-1.png"
+    }
+  ],
+  "resources": [
+    {
+      "group": "Ders",
+      "title": "Ders bilgileri",
+      "file": "course-info.md"
+    },
+    {
+      "group": "Ders",
+      "title": "Ders planı",
+      "file": "resources/syllabus.pdf"
+    },
+    {
+      "group": "Kitap",
+      "title": "Y. Daniel Liang · Introduction to Java Programming",
+      "file": "resources/books/introduction-to-java-programming.pdf"
+    },
+    {
+      "group": "Kod",
+      "title": "Bölüm çözümleri",
+      "file": "resources/code/intro-to-java-programming/README.md"
+    }
+  ]
+}

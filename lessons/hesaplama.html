@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <a href="../assignments/2023-fall/labs/02/lab-02.pdf">Kaynak PDF · lab-02</a>
+  <h1>Java’da ölçüm ve hesaplama</h1>
+  <p class="lead">İki noktanın uzaklığını hesaplarken hangi adımda kesir kaybedebilirsin?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="hesaplama-1" data-min="3">
+  <h2>İki noktadan iki fark çıkar</h2>
+  <p>Föydeki 12. soruda noktalar $(1,2)$ ve $(4,6)$ olsun. Yatayda 3, dikeyde 4 birim ilerlersin. Kuş uçuşu mesafe 7 olabilir mi?</p>
+  <div class="box box--intuition">Yatay ve dikey yollar dik üçgenin kenarlarıdır. Doğrudan yol $d=\sqrt{3^2+4^2}=5$ birimdir.</div>
+</section>
+<section class="lsec" id="hesaplama-2" data-min="3">
+  <h2>Girdinin türünü seç</h2>
+  <p>Koordinat 1.5 de olabilir. Ondalıklı girdiyi uygun yerel ayarla <code>double x = input.nextDouble();</code> satırıyla oku. Mesafeyi <code>Math.sqrt(dx*dx + dy*dy)</code> ile bul.</p>
+  <div class="box box--rule">Tam sayı bölmesinde (integer division) iki işlenen de tam sayıysa kesir atılır. Sonucu double değişkene atamak kaybı geri getirmez.</div>
+  <div class="quiz" id="hesaplama-test-1">
+    <p class="quiz__q">double x = 7 / 2; sonrasında x kaçtır?</p>
+    <button class="quiz__opt" data-correct>3.0<span class="why">Önce tam sayı bölmesi yapılır.</span></button>
+    <button class="quiz__opt">3.5<span class="why">Kesir için 7.0 veya 2.0 gerekir.</span></button>
+  </div>
+</section>
+<section class="lsec" id="hesaplama-3" data-min="3">
+  <h2>Üç kenardan alan bul</h2>
+  <p>Föyün 13. sorusunda üç nokta arasındaki uzaklıkları ayrı ayrı hesapla. Heron formülünde yarı çevreyi <code>double s = (a+b+c)/2.0;</code> ile bul.</p>
+  <div class="box box--example">Kenarlar 3, 4 ve 5 ise $s=6$. Alan $\sqrt{s(s-a)(s-b)(s-c)}=\sqrt{36}=6$ birimkaredir.</div>
+</section>
+<section class="lsec" id="hesaplama-4" data-min="3">
+  <h2>Çıktıyı en son biçimlendir</h2>
+  <p>Silindir sorusunda yüzey alanı iki, hacim üç ondalıkla isteniyor. Hesap boyunca yarıçapı koru. Yazarken <code>System.out.printf("%.3f", volume);</code> kullan.</p>
+  <div class="box box--trap">Java’da <code>r ^ 2</code> üs alma işlemi yapmaz. Tam sayılarda bitsel XOR uygular. Kare için <code>r*r</code> yaz.</div>
+  <div class="quiz" id="hesaplama-test-2">
+    <p class="quiz__q">Kenarları 5, 5, 5 olan üçgende yarı çevre kaçtır?</p>
+    <button class="quiz__opt">7<span class="why">Bu değer tam sayı bölmesinde çıkar.</span></button>
+    <button class="quiz__opt" data-correct>7.5<span class="why">15 sayısını 2.0 ile böl.</span></button>
+  </div>
+  <div data-exam-ref="sinav-2023-11-20-q3"></div>
+</section>
+</article>

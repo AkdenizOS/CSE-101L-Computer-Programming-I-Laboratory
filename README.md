@@ -1,19 +1,16 @@
-# Akdeniz University CSE-101L-Computer-Programming-I-Laboratory Sources
+# CSE 101L · Computer Programming I Laboratory
 
-Hello, I am Yahya Efe Kuruçay.
+[İlk derse başla](https://akdenizos.org/lec/cse-101l/) · [Karma test](https://akdenizos.org/lec/cse-101l/?pratik=mixed) · [Sınav arşivi](exams/README.md)
 
-I am a computer engineering student at Akdeniz University.
+Akdeniz Üniversitesi Bilgisayar Mühendisliği birinci sınıf Java laboratuvarı. Bir örneği çalıştırmadan önce çıktısını tahmin et, ardından ara değerleri ve kendi çözümünü karşılaştır.
 
-This repo contains the programming assignments I have completed in my Akdeniz University laboratory courses.
+| İçerik | Konum |
+|---|---|
+| Ders planı, değerlendirme ve kaynaklar | [course-info.md](course-info.md) |
+| Etkileşimli konu anlatımları | [lessons/](lessons/) |
+| Sınav belgeleri ve soru bankası | [exams/](exams/) |
+| Föyler, ödevler ve öğrenci çalışmaları | [2023](assignments/2023-fall/) · [2024](assignments/2024-fall/) · [2025](assignments/2025-fall/) · [Tümü](assignments/) |
+| Kitap, bölüm çözümleri ve ders planı | [resources/](resources/) |
+| Ders tanımı ve arama dizini | [course.json](course.json) · [search.json](search.json) |
 
-The assignments are written in Java.
-
-For more information about the content of the assignments and the technologies I used, 
-please see the README files (generally there are pdf's in the folders) for the respective assignments.
-
-I share this repo to leave a digital footprint on the internet. I don't know why, I just like it.
-
-If you have any questions, please feel free to contact me at <a href="https://www.efekurucay.com/" style="color: #00b006;">my website</a>.
-
-Thank you.
-2023.
+Arşiv, [Yahya Efe Kuruçay](https://www.efekurucay.com/) tarafından paylaşılan Java çalışmalarını içerir. Öğrenci çözümleri resmî cevap anahtarı değildir.

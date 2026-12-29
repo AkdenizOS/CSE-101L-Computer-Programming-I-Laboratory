@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span>
+  <a href="../assignments/2024-fall/labs/lab-08.pdf">Kaynak PDF · lab-08</a>
+  <h1>Matrislerde komşuluk ve dönüş</h1>
+  <p class="lead">Bir hücrenin sol üst komşusunu bul, sonra aynı hücrenin döndürülmüş matristeki yerini hesapla.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="matris-1" data-min="3">
+  <h2>Satırı ve sütunu adlandır</h2>
+  <p><code>{{1,2,3},{4,1,2},{5,4,1}}</code> matrisinde 5 sayısı nerede? İlk indis satırı (row), ikinci indis sütunu (column) seçer.</p>
+  <div class="box box--intuition">5 için <code>a[2][0]</code> gerekir. Dikdörtgen bir matriste satır sayısı <code>a.length</code>, mevcut i satırının genişliği <code>a[i].length</code> olur.</div>
+</section>
+<section class="lsec" id="matris-2" data-min="3">
+  <h2>Toeplitz koşulunu yerel denetle</h2>
+  <p>Lab 8, sol üstten sağ alta inen her köşegenin sabit olmasını istiyor. İki döngüyü de 1’den başlat.</p>
+  <div class="box box--rule">Her iç hücrede $a_{i,j}=a_{i-1,j-1}$ koşulunu denetle. Tek uyuşmazlıkta false döndür. Boş veya tek hücreli matris föye göre geçerlidir.</div>
+  <div class="quiz" id="matris-test-1">
+    <p class="quiz__q">Toeplitz kontrolünde a[2][1] hangi komşuyla karşılaştırılır?</p>
+    <button class="quiz__opt">a[1][2]<span class="why">Bu sağ üst komşudur.</span></button>
+    <button class="quiz__opt" data-correct>a[1][0]<span class="why">Her iki indis bir azalır.</span></button>
+  </div>
+</section>
+<section class="lsec" id="matris-3" data-min="3">
+  <h2>Saat yönünde çeyrek tur at</h2>
+  <p>Üst satırı sağ sütuna taşı. N kenarlı karede <code>b[j][N-1-i] = a[i][j];</code> yaz. Kaynak hücreleri ezmemek için yeni dizi kullan.</p>
+  <div class="box box--example">[[1,2],[3,4]] bir turda [[3,1],[4,2]] olur. Sol alttaki 3 sol üste, sağ üstteki 2 sağ alta gider.</div>
+</section>
+<section class="lsec" id="matris-4" data-min="3">
+  <h2>Kaç kez döneceğini bul</h2>
+  <p>Pozitif açılar için <code>(degrees / 90) % 4</code> tam çeyrek turları sayar. Her turun çıktısını sonraki turun girdisi yap.</p>
+  <div class="box box--trap">Yalnızca indisleri yer değiştirmek transpoz (transpose) verir. Saat yönünde dönüş için hedef sütunu ters saymak da gerekir.</div>
+  <div class="quiz" id="matris-test-2">
+    <p class="quiz__q">450 derece saat yönünde kaç çeyrek turla aynı sonucu verir?</p>
+    <button class="quiz__opt" data-correct>1<span class="why">Beş turdan dördü tam dönüş oluşturur.</span></button>
+    <button class="quiz__opt">2<span class="why">450 − 360 = 90 derecedir.</span></button>
+  </div>
+  <div data-exam-ref="sinav-2025-12-29-q1"></div>
+</section>
+</article>

@@ -1,0 +1,65 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span>
+  <a href="../exams/archive/2024-01-10/quiz-2.pdf#page=2">Kaynak PDF · quiz-2</a>
+  <h1>Dosyadan hareketli ortalama</h1>
+  <p class="lead">Quiz 2 veri dosyasındaki on sayıdan beşli pencerelerle neden altı sonuç çıktığını izle.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="dosya-1" data-min="3">
+  <h2>Girdiyi sırayla oku</h2>
+  <p><a href="../exams/archive/2024-01-10/source.txt">Kaynak dosyayı</a> aç. İlk beş sayı 16, 4, 6, 6 ve 14. Scanner ile <code>hasNextInt()</code> doğru oldukça <code>nextInt()</code> çağır.</p>
+  <div class="box box--intuition">Dosya giriş ve çıkışında (file I/O) okuma ve yazma için ayrı yollar kullan. Scanner ve PrintWriter kaynaklarını try-with-resources bloğunda açarak kapanmalarını sağla.</div>
+</section>
+<section class="lsec" id="dosya-2" data-min="3">
+  <h2>İlk pencereyi doldur</h2>
+  <p>Genişlik $k=5$ ise ilk toplam 46 olur. <code>double mean = (double) sum / k;</code> ile ilk sonucu bul.</p>
+  <div class="box box--rule">Tam pencere için $1 \le k \le n$ gerekir. Son başlangıç indisi $n-k$ olduğundan sonuç sayısı $n-k+1$ olur.</div>
+  <div class="quiz" id="dosya-test-1">
+    <p class="quiz__q">8 sayı ve 3 genişliğinde kaç tam pencere vardır?</p>
+    <button class="quiz__opt" data-correct>6<span class="why">Başlangıçlar 0 ile 5 arasındadır.</span></button>
+    <button class="quiz__opt">5<span class="why">Sıfırıncı başlangıcı da say.</span></button>
+  </div>
+</section>
+<section class="lsec" id="dosya-3" data-min="3">
+  <h2>Çıkanı düş, gireni ekle</h2>
+  <p>İkinci pencereye geçerken 16 çıkar, 10 girer. Dört ortak sayıyı yeniden toplaman gerekmez. Sonraki adımı ilerletmeden tahmin et.</p>
+  <div class="box box--example">Kayan pencere (sliding window) toplamını <code>sum += a[i] - a[i-k];</code> ile güncelle. İlk pencere kurulduktan sonra her kayma sabit sayıda işlem alır.</div>
+  <div id="iz-dosya"></div>
+</section>
+<section class="lsec" id="dosya-4" data-min="3">
+  <h2>Çıkışı karşılaştır</h2>
+  <p>Her ortalamayı <code>out.println(mean);</code> ile ayrı satıra yaz. <a href="../exams/archive/2024-01-10/destination.txt">Öğrenci çıktısında</a> ilk satır 9,2 iken PDF’te 9.2 görürsün.</p>
+  <div class="box box--trap">Ondalık ayıracı çıktı biçimine bağlıdır. Tam metin karşılaştırması yapılıyorsa beklenen yerel biçimi seç. Kısmi son pencere yazma.</div>
+  <div class="quiz" id="dosya-test-2">
+    <p class="quiz__q">Pencere toplamı 40 iken 4 çıkıp 8 girerse yeni toplam kaçtır?</p>
+    <button class="quiz__opt">48<span class="why">Çıkan sayıyı da düşmelisin.</span></button>
+    <button class="quiz__opt" data-correct>44<span class="why">40 − 4 + 8 = 44.</span></button>
+  </div>
+  <div data-exam-ref="sinav-2024-01-10-q4"></div>
+</section>
+</article>
+<script>
+(() => {
+  const el = document.getElementById("iz-dosya");
+  el.closest("article").addEventListener("lab:ready", () => {
+    const frames = [];
+    const a = [16, 4, 6, 6, 14, 10, 8, 6, 19, 5], k = 5;
+    let sum = 0;
+    for (let i = 0; i < a.length; i++) {
+      sum += a[i];
+      if (i >= k) sum -= a[i-k];
+      if (i >= k-1) frames.push({
+        value: a.slice(i-k+1, i+1).join(" + ") + " = " + sum,
+        caption: "Pencere " + (i-k+2) + " · Ortalama " + sum/k
+      });
+    }
+    Lab.stepper(el, {
+      frames,
+      render(frame, index, stage) {
+        stage.style.color = "var(--fg-brand)";
+        stage.textContent = frame.value;
+      }
+    });
+  }, { once: true });
+})();
+</script>

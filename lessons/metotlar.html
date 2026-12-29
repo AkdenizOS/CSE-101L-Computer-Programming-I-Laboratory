@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <a href="../assignments/2023-fall/labs/07/lab-07.pdf">Kaynak PDF · lab-07</a>
+  <h1>Metot imzası ve dönüş değeri</h1>
+  <p class="lead">Lab 7’deki rastgele sayı üreticisini başka bir hesapta kullanılabilir hâle getir.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="metotlar-1" data-min="3">
+  <h2>Sonucu kim kullanacak?</h2>
+  <p>Sayıyı ekrana yazdıran <code>void random()</code> metodundan çıkan değeri toplayamazsın. Çağıran kodun gereksinimini önce belirle.</p>
+  <div class="box box--intuition">Dönüş değeri (return value) olan <code>int random()</code> ile <code>int x = random();</code> yazabilirsin.</div>
+</section>
+<section class="lsec" id="metotlar-2" data-min="3">
+  <h2>Kapalı aralığı kur</h2>
+  <p>0 ile 10 arasında iki uç dahil 11 seçenek var. <code>Math.random()</code> sıfır dahil, bir hariç bir değer üretir.</p>
+  <div class="box box--rule">Küçük tam sayılarda $a \le b$ için <code>return a + (int)(Math.random() * (b-a+1));</code> kullan. Çarpımdan sonra tam sayıya dönüştür.</div>
+  <div class="quiz" id="metotlar-test-1">
+    <p class="quiz__q">3 ile 7 dahil kaç olası tam sayı vardır?</p>
+    <button class="quiz__opt">4<span class="why">Fark iki uçtan birini dışarıda bırakır.</span></button>
+    <button class="quiz__opt" data-correct>5<span class="why">7 − 3 + 1 = 5.</span></button>
+  </div>
+</section>
+<section class="lsec" id="metotlar-3" data-min="3">
+  <h2>Aynı adla farklı girdiler al</h2>
+  <p><code>random(int a, int b)</code> sayı, <code>random(char a, char b)</code> karakter aralığı alabilir. Java çağrıyı argüman türlerine göre seçer.</p>
+  <div class="box box--example">Aşırı yükleme (overloading) sayesinde <code>random(2, 5)</code> ve <code>random('a', 'z')</code> farklı metotlara gider.</div>
+</section>
+<section class="lsec" id="metotlar-4" data-min="3">
+  <h2>Palindrom üretimini parçala</h2>
+  <p>Uzunluk 5 için iki rastgele harf seç, ortaya tek harf koy ve ilk ikisini tersten ekle. Örneğin ab, c ve ba birleşerek abcba olur.</p>
+  <div class="box box--trap">Metot imzası (signature) yalnız dönüş türü değişince farklılaşmaz. Parametresiz iki random metodu için farklı isimler seç.</div>
+  <div class="quiz" id="metotlar-test-2">
+    <p class="quiz__q">int f(int x) ile int f(int y) aynı sınıfta birlikte tanımlanabilir mi?</p>
+    <button class="quiz__opt" data-correct>Hayır<span class="why">İkisi de f(int) imzasına sahip.</span></button>
+    <button class="quiz__opt">Evet<span class="why">Parametre adı çağrıyı ayırt etmez.</span></button>
+  </div>
+  <div data-exam-ref="sinav-2023-11-20-q1"></div>
+</section>
+</article>

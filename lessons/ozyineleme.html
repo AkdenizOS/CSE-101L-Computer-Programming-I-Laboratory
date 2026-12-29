@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span>
+  <a href="../exams/archive/2024-01-10/quiz-2.pdf#page=2">Kaynak PDF · quiz-2</a>
+  <h1>Özyineleme ve çağrıların dönüşü</h1>
+  <p class="lead">Faktöriyelde bekleyen çarpımları izle, sonra aynı durma fikrini metinlere ve alt kümelere uygula.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="ozyineleme-1" data-min="3">
+  <h2>En küçük cevabı yaz</h2>
+  <p>$3!$ için $3 \cdot 2!$ gerekir. Her çağrı yeni bir soru açarsa ilk cevabı kim verecek?</p>
+  <div class="box box--intuition">Taban durum (base case) yeni çağrı yapmadan sonuç verir. Negatif olmayan girdilerde <code>if (n == 0) return 1;</code> çarpmanın etkisiz elemanını döndürür.</div>
+</section>
+<section class="lsec" id="ozyineleme-2" data-min="3">
+  <h2>Çağrı yığınını geri sar</h2>
+  <p><code>return n * factorial(n-1);</code> satırında çarpma, küçük çağrının sonucunu bekler. Çağrı yığını (call stack) bu bekleyen işlemleri tutar.</p>
+  <div class="box box--rule">3 → 2 → 1 → 0 çağrıları açılır. Dönüş değerleri sırasıyla 1, 1, 2 ve 6 olur. Negatif girdiyi başta reddet, çünkü azaltmak onu sıfırdan uzaklaştırır.</div>
+  <div class="quiz" id="ozyineleme-test-1">
+    <p class="quiz__q">factorial(0) taban durumsa factorial(2) ilk çağrı dahil kaç kez çağrılır?</p>
+    <button class="quiz__opt">2<span class="why">Taban durum da bir çağrıdır.</span></button>
+    <button class="quiz__opt" data-correct>3<span class="why">2, 1 ve 0 için birer çağrı var.</span></button>
+  </div>
+</section>
+<section class="lsec" id="ozyineleme-3" data-min="3">
+  <h2>Palindromda iki uçtan ilerle</h2>
+  <p>“kayak” için k ile k, ardından a ile a eşleşir. Ortadaki y tek kaldığında işlem biter. Metni kopyalamadan iki indis taşı.</p>
+  <div class="box box--example">Önce <code>left &gt;= right</code> ise true, uçlar farklıysa false döndür. Kalan durumda <code>check(s, left+1, right-1)</code> sonucunu döndür.</div>
+</section>
+<section class="lsec" id="ozyineleme-4" data-min="3">
+  <h2>İki dala ayrılan çağrıyı izle</h2>
+  <p><a href="../assignments/2024-fall/labs/lab10.txt">Alt küme örneğinde</a> her sayıyı ya alır ya atlarsın. [2,5] girdisi için {2,5}, {2}, {5} ve boş küme elde edilir.</p>
+  <div class="box box--trap">İki dalda da index bir artmalı. Derinlik $n$ olsa da yaprak sayısı $2^n$ olur. Derinlik ile üretilen cevap sayısını karıştırma.</div>
+  <div class="quiz" id="ozyineleme-test-2">
+    <p class="quiz__q">Boş metinde left=0, right=−1 için ilk işlem ne olmalı?</p>
+    <button class="quiz__opt" data-correct>true döndür<span class="why">Karşılaştırılacak çift kalmadı.</span></button>
+    <button class="quiz__opt">charAt(0) oku<span class="why">Boş metinde 0 geçerli indis değildir.</span></button>
+  </div>
+  <div data-exam-ref="sinav-2024-01-10-q5"></div>
+</section>
+</article>
